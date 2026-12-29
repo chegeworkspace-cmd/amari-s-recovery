@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Suzan ✦</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Editorial Serif & Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #16101c;
+      --bg-plum: #24192e;
+      --champagne: #f2d398;
+      --rose: #e9a6b9;
+      --orchid: #c5a8e8;
+      --pearl: #fff8f1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(150deg, var(--bg-base) 0%, #1d1426 50%, var(--bg-plum) 100%);
+      color: var(--pearl);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Lightweight, GPU-friendly static glow backdrop (zero blur filters) */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 45% at 15% 15%, rgba(233, 166, 185, 0.22), transparent 70%),
+        radial-gradient(ellipse 55% 50% at 85% 20%, rgba(197, 168, 232, 0.20), transparent 72%),
+        radial-gradient(ellipse 65% 50% at 50% 90%, rgba(242, 211, 152, 0.14), transparent 75%);
+    }
+
+    /* Stage transitions */
+    .view-section {
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .view-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px);
+      display: none !important;
+    }
+
+    /* Satin Ribbon Animation */
+    .ribbon-strip {
+      background: linear-gradient(90deg, #b88a4a, var(--champagne), var(--rose), var(--champagne), #b88a4a);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+    .envelope-open .ribbon-h {
+      transform: scaleX(0);
+      opacity: 0;
+    }
+    .envelope-open .ribbon-v {
+      transform: scaleY(0);
+      opacity: 0;
+    }
+
+    /* Wax Seal Pulse */
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 10px 28px rgba(0,0,0,0.4), 0 0 0 0 rgba(242, 211, 152, 0.45); }
+      50%      { transform: scale(1.04); box-shadow: 0 14px 32px rgba(0,0,0,0.45), 0 0 0 14px rgba(242, 211, 152, 0); }
+    }
+    .wax-seal {
+      background: radial-gradient(circle at 35% 30%, #f8e2b2, #d49664 52%, #9a586d);
+      animation: gentlePulse 2.8s ease-in-out infinite;
+    }
+
+    /* Crisp SVG Flower Bloom-In Animation (60fps on every phone) */
+    @keyframes bloomPop {
+      0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.15) rotate(-25deg); }
+      70%  { opacity: 1; transform: translate(-50%, -50%) scale(1.08) rotate(4deg); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-7px); }
+    }
+    .svg-bloom {
+      position: absolute;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      animation: bloomPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .float-slow {
+      animation: floatSoft 4s ease-in-out infinite;
+    }
+
+    /* Frosted card surface (light blur so mobile scrolls smoothly) */
+    .glass-surface {
+      background: rgba(255, 248, 241, 0.065);
+      border: 1px solid rgba(242, 211, 152, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 20px 50px rgba(7, 4, 14, 0.45);
+    }
+
+    /* Wish Star Chip */
+    @keyframes popIn {
+      0%   { opacity: 0; transform: translateY(8px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .wish-chip-in {
+      animation: popIn 0.4s ease forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-300/30 selection:text-amber-100">
+  <!-- Ambient Glow Backdrop -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Sound Toggle Button -->
+  <button
+    id="audio-btn"
+    type="button"
+    aria-label="Toggle music box chimes"
+    class="fixed top-4 right-4 z-50 w-11 h-11 rounded-full glass-surface flex items-center justify-center text-[#f2d398] hover:scale-105 active:scale-95 transition"
+  >
+    <svg id="icon-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5 6 9H2v6h4l5 4V5z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
+    </svg>
+    <svg id="icon-off" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5 6 9H2v6h4l5 4V5z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M22 9l-6 6M16 9l6 6" />
+    </svg>
+  </button>
+
+  <!-- =================================================================
+       STAGE 1: THE RIBBON-UNWRAP ENVELOPE
+  ================================================================== -->
+  <section id="stage-1" class="view-section relative z-10 min-h-[100dvh] w-full flex items-center justify-center p-4">
+    <div id="envelope-box" class="relative w-full max-w-md rounded-3xl glass-surface p-10 sm:p-12 text-center overflow-hidden">
+      <!-- Inner Gold Frame -->
+      <div class="absolute inset-3 rounded-2xl border border-[#f2d398]/20 pointer-events-none"></div>
+
+      <!-- Satin Ribbons -->
+      <div class="ribbon-strip ribbon-h absolute left-0 right-0 top-1/2 -translate-y-1/2 h-5 pointer-events-none z-10"></div>
+      <div class="ribbon-strip ribbon-v absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-5 pointer-events-none z-10"></div>
+
+      <p class="relative z-20 text-[11px] uppercase tracking-[0.28em] text-[#f2d398] mb-3">
+        ✦ Special Delivery ✦
+      </p>
+
+      <h1 class="relative z-20 font-serif-display italic text-4xl sm:text-5xl text-[#fff8f1] mb-3">
+        For Suzan
+      </h1>
+
+      <div class="relative z-20 inline-block px-4 py-1.5 rounded-full bg-[#16101c]/80 border border-[#e9a6b9]/35 text-xs text-[#e9a6b9] mb-8">
+        Very Injured Patient (still a 10/10 though)
+      </div>
+
+      <div class="relative z-20 flex justify-center">
+        <button
+          id="open-envelope-btn"
+          type="button"
+          class="wax-seal w-28 h-28 rounded-full border-2 border-[#fff8f1]/60 flex flex-col items-center justify-center text-[#16101c] font-serif-display font-semibold text-base tracking-wide cursor-pointer active:scale-95 transition"
+        >
+          <span class="text-xl leading-none mb-1">✦</span>
+          <span>Tap to untie</span>
+        </button>
+      </div>
+
+      <p class="relative z-20 text-xs text-[#fff8f1]/60 mt-7">
+        Turn sound up slightly for soft chimes
+      </p>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       STAGE 2: INTERACTIVE SVG GARDEN + WISHING JAR
+  ================================================================== -->
+  <section id="stage-2" class="view-section view-hidden fixed inset-0 z-10 h-[100dvh] w-full flex flex-col justify-between overflow-hidden">
+    <!-- Full-screen tap area where crisp SVG flowers bloom across open space -->
+    <div id="garden-field" class="fixed inset-0 z-10 cursor-pointer touch-manipulation"></div>
+
+    <!-- Top HUD -->
+    <div class="relative z-20 pt-4 px-4 pr-16 flex items-center justify-start sm:justify-center pointer-events-none">
+      <div class="glass-surface rounded-full px-4 py-2 flex items-center gap-3 text-xs sm:text-sm pointer-events-auto">
+        <span class="text-[#fff8f1]/85">Tap anywhere to bloom</span>
+        <span id="wish-badge" class="px-2.5 py-0.5 rounded-full bg-[#f2d398]/20 border border-[#f2d398]/40 text-[#f2d398] font-medium">
+          0 / 5 wishes
+        </span>
+      </div>
+    </div>
+
+    <!-- Bottom Toast & Continue Button -->
+    <div class="relative z-20 pb-5 px-4 flex flex-col items-center gap-3 pointer-events-none">
+      <div
+        id="wish-toast"
+        class="opacity-0 translate-y-3 transition-all duration-300 max-w-sm w-full glass-surface rounded-2xl px-5 py-3 text-center border-[#e9a6b9]/40"
+      >
+        <p id="toast-label" class="text-[10px] uppercase tracking-[0.22em] text-[#f2d398] mb-1">Wish 1 of 5</p>
+        <p id="toast-msg" class="text-sm text-[#fff8f1] leading-snug"></p>
+      </div>
+
+      <div class="flex flex-col items-center gap-2 pointer-events-auto">
+        <button
+          id="go-letter-btn"
+          type="button"
+          class="hidden px-7 py-3.5 rounded-full bg-gradient-to-r from-[#f2d398] to-[#e9a6b9] text-[#16101c] font-semibold text-sm shadow-lg shadow-[#e9a6b9]/25 hover:scale-105 active:scale-95 transition"
+        >
+          Read your letter, Suzan ✦
+        </button>
+        <button
+          id="skip-btn"
+          type="button"
+          class="text-xs text-[#fff8f1]/65 underline decoration-[#f2d398]/40 underline-offset-4 hover:text-[#f2d398] transition py-1 px-3"
+        >
+          Skip to your letter →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       STAGE 3: THE CARE LETTER, "AMARI" P.S. & RECOVERY PERKS
+  ================================================================== -->
+  <main id="stage-3" class="view-section view-hidden relative z-10 w-full max-w-2xl mx-auto px-4 pt-3 pb-10 sm:pt-6 sm:pb-16">
+    <!-- Hero -->
+    <header class="text-center mb-5 sm:mb-6">
+      <div class="float-slow inline-block mb-2">
+        <svg class="w-10 h-10 text-[#f2d398]" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6C36 18 46 22 58 26C46 30 36 34 32 46C28 34 18 30 6 26C18 22 28 18 32 6Z" fill="url(#starGrad)" />
+          <circle cx="32" cy="54" r="3" fill="#e9a6b9" />
+          <defs>
+            <linearGradient id="starGrad" x1="6" y1="6" x2="58" y2="46" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f2d398" />
+              <stop offset="1" stop-color="#e9a6b9" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <p class="text-[11px] uppercase tracking-[0.28em] text-[#f2d398] mb-2">A little note for recovery</p>
+      <h1 class="font-serif-display italic text-5xl sm:text-7xl bg-gradient-to-r from-[#fff8f1] via-[#f2d398] to-[#e9a6b9] bg-clip-text text-transparent mb-3">
+        Dear Suzan,
+      </h1>
+      <p class="text-sm sm:text-base text-[#fff8f1]/75 max-w-md mx-auto leading-relaxed">
+        Just a pretty corner of the internet to remind you that you're thought of, cheered for, and officially banned from rushing recovery.
+      </p>
+    </header>
+
+    <!-- Main Letter Card -->
+    <article class="glass-surface rounded-3xl p-7 sm:p-10 mb-6 space-y-5 text-[15px] leading-[1.85] text-[#fff8f1]/90">
+      <p>Hey Suzan,</p>
+      <p>
+        I know heading into surgery can bring a mix of nerves and way too much overthinking, so I wanted to make you something small, goofy, and nice to look at before the big day.
+      </p>
+      <p>
+        Consider this your official recovery pass: take things one day at a time, sleep as much as you want, complain about the hospital food as much as you deserve, and let everyone spoil you a little while your leg heals up.
+      </p>
+      <p>
+        I'm already looking forward to hearing you laugh like your usual self again and seeing you back on your feet.
+      </p>
+
+      <p class="text-xs sm:text-sm text-[#e9a6b9] pt-1">
+        No need to text back till you're awake and feeling better. You've got this.
+      </p>
+
+      <p class="font-serif-display italic text-2xl text-[#e9a6b9] pt-2">
+        — Someone cheering for you ✦
+      </p>
+    </article>
+
+    <!-- Dedicated "Amari" P.S. Note Card -->
+    <section class="glass-surface rounded-3xl p-6 sm:p-8 mb-8 border border-[#f2d398]/35 text-center">
+      <p class="text-[11px] uppercase tracking-[0.26em] text-[#f2d398] mb-2">✦ P.S. A Little Thought ✦</p>
+      <h2 class="font-serif-display italic text-3xl sm:text-4xl text-[#fff8f1] mb-3">Amari</h2>
+      <p class="text-sm sm:text-[15px] text-[#fff8f1]/85 max-w-md mx-auto leading-relaxed">
+        It means someone who's beautiful, with a personality that makes her even more special. I've been thinking of it as a little nickname for you—no pressure at all, only keep it if it makes you smile.
+      </p>
+    </section>
+
+    <!-- Collected Wishes Jar Summary -->
+    <section class="glass-surface rounded-3xl p-6 sm:p-8 mb-8">
+      <p class="text-[11px] uppercase tracking-[0.24em] text-[#f2d398] text-center mb-2">Doctor's Orders (Unofficial)</p>
+      <h2 class="font-serif-display text-3xl text-center text-[#fff8f1] mb-6">Your Recovery Prescription</h2>
+      <div id="wishes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#fff8f1]/85">
+        <!-- Populated dynamically from the wishes list -->
+      </div>
+    </section>
+
+    <!-- Footer Action -->
+    <footer class="text-center pt-4">
+      <button
+        id="replay-btn"
+        type="button"
+        class="px-6 py-3 rounded-full glass-surface text-sm text-[#f2d398] hover:bg-[#f2d398]/15 active:scale-95 transition"
+      >
+        Bloom more flowers ✦
+      </button>
+      <p class="text-xs text-[#fff8f1]/45 mt-5">Wishing you a smooth surgery and the quickest recovery.</p>
+    </footer>
+  </main>
+
+  <script>
+    /* =====================================================================
+       WEB AUDIO: LIGHTWEIGHT PENTATONIC MUSIC-BOX CHIMES
+    ===================================================================== */
+    const Chimes = (() => {
+      let ctx = null;
+      let muted = false;
+      const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
+      let idx = 0;
+
+      function init() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      }
+      function tone(freq, dur = 1.4, vol = 0.16, delay = 0) {
+        if (muted) return;
+        init();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.05);
+      }
+
+      return {
+        unlock: () => init(),
+        unwrap: () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 1.4, 0.14, i * 0.08)),
+        bloom: () => {
+          const f = scale[idx % scale.length];
+          idx += 1;
+          tone(f, 1.1, 0.15);
+          tone(f * 1.5, 0.75, 0.06, 0.05);
+        },
+        letter: () => [440, 523.25, 659.25, 880].forEach((f, i) => tone(f, 1.6, 0.13, i * 0.1)),
+        toggle: () => (muted = !muted)
+      };
+    })();
+
+    /* =====================================================================
+       DOM & STATE
+    ===================================================================== */
+    const stage1 = document.getElementById('stage-1');
+    const stage2 = document.getElementById('stage-2');
+    const stage3 = document.getElementById('stage-3');
+    const envelopeBox = document.getElementById('envelope-box');
+    const openEnvelopeBtn = document.getElementById('open-envelope-btn');
+    const gardenField = document.getElementById('garden-field');
+    const wishBadge = document.getElementById('wish-badge');
+    const wishToast = document.getElementById('wish-toast');
+    const toastLabel = document.getElementById('toast-label');
+    const toastMsg = document.getElementById('toast-msg');
+    const goLetterBtn = document.getElementById('go-letter-btn');
+    const skipBtn = document.getElementById('skip-btn');
+    const replayBtn = document.getElementById('replay-btn');
+    const wishesGrid = document.getElementById('wishes-grid');
+    const audioBtn = document.getElementById('audio-btn');
+    const iconOn = document.getElementById('icon-on');
+    const iconOff = document.getElementById('icon-off');
+
+    const wishes = [
+      'Official Notice: Leg temporarily under maintenance.',
+      'May your Wi-Fi be strong & your nurses funny.',
+      '0x Stair Climbing Allowed (strictly enforced).',
+      'Unlimited Snack Requests — redeem anytime.',
+      '1x Mandatory Princess Treatment while you rest.'
+    ];
+
+    const flowerPalettes = [
+      { outer: '#e9a6b9', inner: '#f7dce4', core: '#f2d398' },
+      { outer: '#c5a8e8', inner: '#e8dff7', core: '#fff8f1' },
+      { outer: '#f2d398', inner: '#faeacc', core: '#e9a6b9' },
+      { outer: '#f3c1cc', inner: '#fff0f3', core: '#f2d398' }
+    ];
+
+    let wishIndex = 0;
+    let toastTimer = null;
+    const placedPoints = [];
+    const MAX_SVG_FLOWERS = 22;
+
+    // Populate the prescription cards in Stage 3
+    wishes.forEach((text, i) => {
+      const card = document.createElement('div');
+      card.className = 'rounded-2xl bg-[#fff8f1]/5 border border-[#e9a6b9]/20 px-4 py-3.5 flex items-start gap-3';
+      card.innerHTML = `<span class="text-[#f2d398] font-semibold text-xs mt-0.5">0${i + 1}</span><span>${text}</span>`;
+      wishesGrid.appendChild(card);
+    });
+
+    // Ensure Web Audio unlocks cleanly on the very first touch/click
+    document.addEventListener('pointerdown', () => Chimes.unlock(), { once: true });
+
+    audioBtn.addEventListener('click', () => {
+      const isMuted = Chimes.toggle();
+      iconOn.classList.toggle('hidden', isMuted);
+      iconOff.classList.toggle('hidden', !isMuted);
+    });
+
+    /* =====================================================================
+       CRISP, ZERO-LAG SVG BOTANICAL FLOWER GENERATOR
+    ===================================================================== */
+    function createFlowerSVG(size, palette) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('width', size);
+      svg.setAttribute('height', size);
+      svg.setAttribute('viewBox', '0 0 100 100');
+
+      const petalCount = 6;
+      // Outer petal layer
+      for (let i = 0; i < petalCount; i++) {
+        const angle = (360 / petalCount) * i;
+        const p = document.createElementNS(ns, 'path');
+        p.setAttribute('d', 'M50 50 C36 32, 34 10, 50 6 C66 10, 64 32, 50 50 Z');
+        p.setAttribute('fill', palette.outer);
+        p.setAttribute('fill-opacity', '0.88');
+        p.setAttribute('transform', `rotate(${angle} 50 50)`);
+        svg.appendChild(p);
+      }
+      // Inner rotated petal layer
+      for (let i = 0; i < petalCount; i++) {
+        const angle = (360 / petalCount) * i + 30;
+        const p = document.createElementNS(ns, 'path');
+        p.setAttribute('d', 'M50 50 C40 38, 40 22, 50 18 C60 22, 60 38, 50 50 Z');
+        p.setAttribute('fill', palette.inner);
+        p.setAttribute('fill-opacity', '0.82');
+        p.setAttribute('transform', `rotate(${angle} 50 50)`);
+        svg.appendChild(p);
+      }
+      // Golden center
+      const core = document.createElementNS(ns, 'circle');
+      core.setAttribute('cx', '50');
+      core.setAttribute('cy', '50');
+      core.setAttribute('r', '8.5');
+      core.setAttribute('fill', palette.core);
+      svg.appendChild(core);
+
+      return svg;
+    }
+
+    function pickSpreadSpot() {
+      const margin = 44;
+      const w = Math.max(120, window.innerWidth - margin * 2);
+      const h = Math.max(120, window.innerHeight - margin * 2);
+      let best = { x: margin + Math.random() * w, y: margin + Math.random() * h };
+      let bestDist = -1;
+
+      for (let a = 0; a < 14; a++) {
+        const cx = margin + Math.random() * w;
+        const cy = margin + Math.random() * h;
+        let minD = Infinity;
+        for (const pt of placedPoints) {
+          const d = Math.hypot(cx - pt.x, cy - pt.y);
+          if (d < minD) minD = d;
+        }
+        if (minD > bestDist) {
+          bestDist = minD;
+          best = { x: cx, y: cy };
+        }
+      }
+      return best;
+    }
+
+    function plantFlower(x, y, size) {
+      if (gardenField.children.length >= MAX_SVG_FLOWERS) {
+        gardenField.removeChild(gardenField.firstChild);
+        placedPoints.shift();
+      }
+      const palette = flowerPalettes[Math.floor(Math.random() * flowerPalettes.length)];
+      const wrap = document.createElement('div');
+      wrap.className = 'svg-bloom';
+      wrap.style.left = `${x}px`;
+      wrap.style.top = `${y}px`;
+      wrap.appendChild(createFlowerSVG(size, palette));
+      gardenField.appendChild(wrap);
+      placedPoints.push({ x, y });
+    }
+
+    function showWishToast(num, text) {
+      toastLabel.textContent = `Wish ${num} of 5 collected`;
+      toastMsg.textContent = text;
+      wishToast.classList.remove('opacity-0', 'translate-y-3');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        wishToast.classList.add('opacity-0', 'translate-y-3');
+      }, 3400);
+    }
+
+    gardenField.addEventListener('pointerdown', (e) => {
+      const x = e.clientX;
+      const y = e.clientY;
+
+      plantFlower(x, y, 76 + Math.floor(Math.random() * 26));
+      const companion = pickSpreadSpot();
+      setTimeout(() => plantFlower(companion.x, companion.y, 46 + Math.floor(Math.random() * 20)), 110);
+
+      Chimes.bloom();
+
+      if (wishIndex < wishes.length) {
+        wishIndex += 1;
+        wishBadge.textContent = `${wishIndex} / 5 wishes`;
+        showWishToast(wishIndex, wishes[wishIndex - 1]);
+        if (wishIndex >= wishes.length) {
+          goLetterBtn.classList.remove('hidden');
+          goLetterBtn.classList.add('wish-chip-in');
+        }
+      }
+    });
+
+    /* =====================================================================
+       STAGE SWITCHING
+    ===================================================================== */
+    function switchStage(hideEl, showEl) {
+      hideEl.classList.add('view-hidden');
+      showEl.classList.remove('view-hidden');
+    }
+
+    function enterGarden() {
+      switchStage(stage1, stage2);
+      switchStage(stage3, stage2);
+      if (gardenField.children.length === 0) {
+        [
+          [0.2, 0.28, 66],
+          [0.8, 0.26, 62],
+          [0.28, 0.68, 72],
+          [0.74, 0.64, 68]
+        ].forEach(([px, py, s], i) => {
+          setTimeout(() => plantFlower(window.innerWidth * px, window.innerHeight * py, s), 140 + i * 160);
+        });
+      }
+    }
+
+    function enterLetter() {
+      Chimes.letter();
+      switchStage(stage2, stage3);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    openEnvelopeBtn.addEventListener('click', () => {
+      Chimes.unwrap();
+      envelopeBox.classList.add('envelope-open');
+      setTimeout(enterGarden, 620);
+    });
+
+    goLetterBtn.addEventListener('click', enterLetter);
+    skipBtn.addEventListener('click', enterLetter);
+    replayBtn.addEventListener('click', enterGarden);
+  </script>
+</body>
+</html>
